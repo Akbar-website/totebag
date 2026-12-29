@@ -1,0 +1,8 @@
+{
+  "domain": "www.totebag.my.id",
+  "name": "Totebag Malang",
+  "products": "produk",
+  "catalog": "produk.html",
+  "blog": "blog.html",
+  "stylesheet": "/assets/css/style.css"
+}
