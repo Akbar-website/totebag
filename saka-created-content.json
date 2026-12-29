@@ -4,7 +4,21 @@
         "uji-saka-291226-totebag-kanvas-saku-depan": {
             "name": "Uji SAKA 291226 - Totebag Kanvas Saku Depan",
             "description": "Entri pengujian katalog SAKA. Produk ini tidak tersedia untuk pemesanan.",
-            "category": "Totebag"
+            "category": "Totebag",
+            "image": "/assets/images/saka/7a48f74a00ab9ef48553bef541c32e3d42c09d6216345ce0620eb38756d71202-snz453cppuah.png",
+            "details": {
+                "material": "Kanvas (contoh uji)",
+                "size": "30 × 40 cm (contoh uji)",
+                "minimum_order": "1",
+                "whatsapp_message": "Halo Totebag Malang, ini tautan uji SAKA untuk produk Totebag Kanvas Saku Depan.",
+                "whatsapp_enabled": "1"
+            },
+            "gallery": [
+                {
+                    "image": "/assets/images/saka/994be514fe49850b131cc90ed6ecabd881d2153644e4179f6e2d3555ba7080aa-q4h0suwwfxr6.png",
+                    "alt": "Ilustrasi uji SAKA Totebag tampak belakang"
+                }
+            ]
         }
     },
     "articles": {}
