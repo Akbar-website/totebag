@@ -98,6 +98,11 @@ function renderItem(root, site, type, slug, item) {
   const relative = `${folder}/${slug}.html`;
   if (fs.existsSync(path.join(root, relative))) throw new Error(`Page already exists: ${relative}`);
   if (item.image && (!assetPattern.test(item.image) || !fs.statSync(path.join(root, item.image.slice(1)), { throwIfNoEntry: false })?.isFile())) throw new Error(`Invalid cover image: ${slug}`);
+  const gallery = product ? item.gallery ?? [] : [];
+  if (!Array.isArray(gallery) || gallery.length > 10 || gallery.some(entry =>
+    !assetPattern.test(entry?.image || '') || !fs.statSync(path.join(root, entry.image.slice(1)), { throwIfNoEntry: false })?.isFile())) {
+    throw new Error(`Invalid product gallery: ${slug}`);
+  }
   const summary = product ? item.description : item.excerpt;
   const image = item.image ? `<img src="${escape(item.image)}" alt="${escape(title)}">` : '';
   let price = '';
@@ -115,7 +120,7 @@ function renderItem(root, site, type, slug, item) {
   const { body, related } = product ? { body: escape(item.description), related: '' }
     : renderArticleLinks(item.content, item.internal_links, site.domain, escape);
   const page = product
-    ? renderProduct(root, site, { title, summary, canonical, image, price, body }, escape)
+    ? renderProduct(root, site, { title, summary, canonical, image, price, body, gallery, category: item.category, details: item.details }, escape)
     : item.template
     ? require('./saka-article-template.cjs').renderArticleTemplate(site, canonical, item)
     : `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(item.meta_title || title)} | ${escape(site.name)}</title><meta name="description" content="${escape(item.meta_description || summary || title)}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="${escape(site.stylesheet)}"><style>${styles}</style></head><body><main class="saka-content"><nav aria-label="Navigasi"><a href="/">Beranda</a> · <a href="/${site.products}">Katalog</a> · <a href="/blog">Blog</a></nav><h1>${escape(title)}</h1>${image}${price}<div class="saka-body">${body}</div>${related}</main></body></html>`;
