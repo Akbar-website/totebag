@@ -1,5 +1,11 @@
 {
-  "version": 1,
-  "products": {},
-  "articles": {}
+    "version": 1,
+    "products": {
+        "uji-saka-291226-totebag-kanvas-saku-depan": {
+            "name": "Uji SAKA 291226 - Totebag Kanvas Saku Depan",
+            "description": "Entri pengujian katalog SAKA. Produk ini tidak tersedia untuk pemesanan.",
+            "category": "Totebag"
+        }
+    },
+    "articles": {}
 }
