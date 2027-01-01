@@ -194,6 +194,12 @@
       if (!container) return;
       container.innerHTML = '';
 
+      cat.querySelectorAll('template[data-product-material]').forEach(function (template) {
+        if (template.dataset.productMaterial === categoryName) {
+          container.appendChild(template.content.cloneNode(true));
+        }
+      });
+
       var prods = materialProducts[categoryName] || materialProducts['Drill'] || [];
       var defaultImg = matImg || materialImages[categoryName] || 'assets/img/kanvas.webp';
 

@@ -192,7 +192,6 @@ function build(root, site, output = path.join(root, 'saka-dist'), manifest = JSO
     }
   }
   const section = (title, list) => list.length ? `<section class="container saka-content" aria-label="${title}"><h2>${title}</h2><div class="saka-grid">${list.map(item => item.card).join('')}</div></section>` : '';
-  const catalog = section('Produk Terbaru', products);
   const blog = section('Artikel Terbaru', articles);
 
   function insert(file, marker, fragment) {
@@ -202,10 +201,37 @@ function build(root, site, output = path.join(root, 'saka-dist'), manifest = JSO
     if (!source.includes(marker)) throw new Error(`Missing insertion point: ${file}`);
     fs.writeFileSync(target, source.replace(marker, () => fragment + '\n' + marker));
   }
-  if (catalog || blog) {
-    insert('index.html', '</main>', `<style>${styles}</style>${catalog}${blog}`);
-    if (catalog) insert(site.catalog, '</main>', `<style>${styles}</style>${catalog}`);
-    if (blog) insert(site.blog, '</main>', `<style>${styles}</style>${blog}`);
+  if (blog) {
+    insert('index.html', '</main>', `<style>${styles}</style>${blog}`);
+    insert(site.blog, '</main>', `<style>${styles}</style>${blog}`);
+  }
+  if (products.length) {
+    const file = path.join(output, site.catalog);
+    let html = fs.readFileSync(file, 'utf8');
+    const materials = [...html.matchAll(/class="tile"[^>]*data-cat="([^"]+)"/g)].map(match => match[1]);
+    const grid = /<ul\b[^>]*id="grid"[^>]*>/;
+    if (!materials.length || !grid.test(html) || !html.includes('id="productGrid"')) throw new Error('Missing Totebag material grid');
+    const cards = [];
+    const ungrouped = [];
+    const bySpecificity = materials.slice().sort((a, b) => b.length - a.length);
+    function findMaterial(value) {
+      const words = ' ' + value.toLowerCase().replace(/[^a-z]+/g, ' ') + ' ';
+      return bySpecificity.find(name => words.includes(' ' + name.toLowerCase() + ' '));
+    }
+    for (const [slug, item] of Object.entries(manifest.products)) {
+      const material = [item.details?.material, item.category, item.name].filter(Boolean).map(findMaterial).find(Boolean);
+      const photo = item.image ? `<img src="${escape(item.image)}" alt="${escape(item.name)}" loading="lazy">` : '';
+      const minimum = Number(item.details?.minimum_order);
+      const card = `<a class="product-card" href="/produk/${slug}">
+        ${photo ? `<div class="product-thumb">${photo}</div>` : ''}
+        <div class="product-title">${escape(item.name)}</div>
+        ${minimum > 0 ? `<div class="product-price">Min. ${minimum} pcs</div>` : ''}
+      </a>`;
+      if (material) cards.push(`<template data-product-material="${escape(material)}">${card}</template>`);
+      else ungrouped.push(`<li><a href="/produk/${slug}" class="product-card" data-name="${escape(item.name)}" data-bahan="${escape(item.details?.material || '')}">${photo}<span class="nm">${escape(item.name)}</span></a></li>`);
+    }
+    html = html.replace(grid, opening => cards.join('\n') + opening + ungrouped.join('\n'));
+    fs.writeFileSync(file, html.replace(/assets\/js\/main\.js(?:\?[^"]*)?"/, 'assets/js/main.js?v=saka-material-1"'));
   }
   const pages = [...products, ...articles];
   for (const item of pages) fs.writeFileSync(path.join(output, item.relative), item.page);
