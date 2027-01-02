@@ -362,7 +362,7 @@ window.TOTEBAG_CATALOG = [
   },
   {
     "id": "tote-bag-jute-goni-rustic-natural",
-    "name": "Tote Bag Jute Goni Rustic Natural",
+    "name": "Tote Bag Jute Goni Rustic Natural Coba",
     "category": "Jute",
     "moq": "Min. 50 pcs",
     "img": "assets/img/goninatural.webp",

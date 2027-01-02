@@ -38,7 +38,7 @@
       { name: 'Tote Bag Non Woven Eco Belanja Berulang', price: 'Min. 100 pcs', img: 'assets/img/spunbondbelanja.webp' }
     ],
     'Jute': [
-      { name: 'Tote Bag Jute Goni Rustic Natural', price: 'Min. 50 pcs', img: 'assets/img/goninatural.webp' },
+      { id: 'tote-bag-jute-goni-rustic-natural', name: "Tote Bag Jute Goni Rustic Natural Coba", price: 'Min. 50 pcs', img: 'assets/img/goninatural.webp' },
       { name: 'Tote Bag Jute Kombinasi Saku Kanvas', price: 'Min. 50 pcs', img: 'assets/img/gonikanvas.webp' },
       { name: 'Hampers Bag Goni Rustic Pita Souvenir', price: 'Min. 50 pcs', img: 'assets/img/gonipita.webp' },
       { name: 'Tote Bag Jute Furing Dalam Resleting', price: 'Min. 50 pcs', img: 'assets/img/goniresleting.webp' },
@@ -209,10 +209,12 @@
             '<button type="button" class="wishlist-btn" aria-label="Simpan ke favorit">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' +
             '</button>' +
-            '<img src="' + cardImg + '" alt="' + p.name + '" loading="lazy">' +
+            '<img src="' + cardImg + '" alt="" loading="lazy">' +
           '</div>' +
-          '<div class="product-title">' + p.name + '</div>' +
+          '<div class="product-title"></div>' +
           '<div class="product-price">' + p.price + '</div>';
+        a.querySelector('.product-title').textContent = p.name;
+        a.querySelector('img').alt = p.name;
 
         // Clicking wishlist only toggles wishlist without navigating
         a.addEventListener('click', function (e) {
